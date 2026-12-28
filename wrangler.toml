@@ -1,0 +1,20 @@
+name = "x402-base-basename-resolver"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+# Base Mainnet (eip155:8453). Public read-only RPC (no API keys) with fallback.
+[vars]
+BASE_RPC_URL = "https://base-rpc.publicnode.com"
+BASE_RPC_FALLBACK_URL = "https://mainnet.base.org"
+X402_NETWORK = "eip155:8453"
+X402_FACILITATOR_URL = "https://api.cdp.coinbase.com/platform/v2/x402"
+
+# REQUIRED secret, set at deploy time only (never committed, never hardcoded):
+#   wrangler secret put X402_PAY_TO
+# Paid routes and POST /mcp tools/call fail closed with HTTP 503 PAY_TO_UNSET while it is unset or invalid.
+#
+# REQUIRED for paid settlement through the CDP facilitator:
+#   wrangler secret put CDP_API_KEY_ID
+#   wrangler secret put CDP_API_KEY_SECRET

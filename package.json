@@ -1,0 +1,31 @@
+{
+  "name": "x402-base-basename-resolver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native onchain x402 v2 Cloudflare Worker + MCP server: live Base Mainnet Basenames (*.base.eth) forward and reverse resolution with pure-TypeScript Keccak-256 EIP-137 namehash, EOA/contract classification, and forward-resolution anti-spoofing verification. Zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "LOUDTZU",
+  "main": "./src/index.ts",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --strict --noEmit",
+    "test:live-rpc": "node scripts/live-rpc-smoke.mjs",
+    "scan:secrets": "node scripts/secret-scan.mjs"
+  },
+  "keywords": [
+    "x402",
+    "base",
+    "basenames",
+    "ens",
+    "eip-137",
+    "namehash",
+    "keccak256",
+    "reverse-resolution",
+    "cloudflare-workers",
+    "mcp"
+  ]
+}
